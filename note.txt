@@ -1,2 +1,5 @@
 Playwright -> Chromium (can't access ×)
 -> Browser runtime ✔
+
+Step 8.2 rename
+Step 9.3 rename
