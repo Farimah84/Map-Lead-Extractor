@@ -1,4 +1,7 @@
-from fastapi import APIRouter
+from pathlib import Path
+
+from fastapi import APIRouter, HTTPException
+from fastapi.responses import FileResponse
 
 from .models import SearchRequest
 from .scraper import search_google_maps
@@ -35,6 +38,25 @@ def search(request: SearchRequest):
     return {
         "success": True,
         "count": len(leads),
-        "csv_path": csv_path,
+        "download_url": "/download",
         "leads": leads,
     }
+
+
+@router.get("/download")
+def download_csv():
+
+    csv_path = Path("output/leads.csv")
+
+    if not csv_path.exists():
+
+        raise HTTPException(
+            status_code=404,
+            detail="CSV file not found.",
+        )
+
+    return FileResponse(
+        path=csv_path,
+        media_type="text/csv",
+        filename="leads.csv",
+    )
