@@ -1,3 +1,4 @@
+from .csv_exporter import save_leads_to_csv
 import math
 
 from playwright.sync_api import sync_playwright
@@ -447,7 +448,11 @@ if __name__ == "__main__":
         max_results=100,
     )
 
-    print("\nExtracted leads:")
+    csv_path = save_leads_to_csv(
+        leads,
+        filename="leads.csv",
+    )
 
-    for lead in leads:
-        print(lead)
+    print("\nExport completed.")
+    print(f"Leads: {len(leads)}")
+    print(f"CSV: {csv_path}")
