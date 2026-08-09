@@ -1,10 +1,13 @@
 from .csv_exporter import save_leads_to_csv
 import math
+import os
 
+from dotenv import load_dotenv
 from playwright.sync_api import sync_playwright
 
+load_dotenv()
 
-CHROME_PATH = r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"
+CHROME_PATH = os.getenv("CHROME_PATH")
 
 
 def normalize_text(value: str) -> str:
