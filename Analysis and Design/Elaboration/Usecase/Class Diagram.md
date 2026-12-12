@@ -1,5 +1,4 @@
-# دیاگرام class:
-
+# دیاگرام کلاس (Class Diagram):
 ```mermaid
 classDiagram
     class SearchAPI {
