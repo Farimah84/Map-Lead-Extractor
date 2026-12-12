@@ -1,4 +1,4 @@
-# دیاگرام use case:
+# دیاگرام مورد کاربرد (Use Case Diagram):
 
 ```mermaid
 flowchart LR
